@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Flight Booking</title>
+</head>
+
+<body>
+
+<h1>Flight Booking Details</h1>
+
+<div id="bookingDetails"></div>
+
+<br>
+
+<button onclick="pay()">Proceed to Payment</button>
+
+<script>
+
+const params = new URLSearchParams(window.location.search)
+
+const bookingId = params.get("id")
+
+async function loadBooking(){
+
+const response = await fetch(`/api/bookings/${bookingId}`)
+
+const booking = await response.json()
+
+document.getElementById("bookingDetails").innerHTML = `
+<h3>${booking.from} → ${booking.to}</h3>
+<p>Price: ₹${booking.price}</p>
+`
+
+}
+
+loadBooking()
+
+function pay(){
+
+alert("Payment successful!")
+
+window.location.href="success.html"
+
+}
+
+</script>
+<!-- SCRIPT FILE -->
+<script src="script.js"></script>
+</body>
+</html>

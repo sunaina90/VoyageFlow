@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Travel Booking Portal</title>
+
+<style>
+
+body{
+font-family: Arial;
+background:#f4f6f9;
+margin:0;
+}
+
+h1{
+text-align:center;
+padding:20px;
+}
+
+.container{
+width:85%;
+margin:auto;
+}
+
+.search-box{
+background:white;
+padding:25px;
+margin:20px 0;
+border-radius:10px;
+box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+label{
+font-weight:bold;
+margin-right:5px;
+}
+
+input,select,button{
+padding:10px;
+margin:5px;
+border-radius:5px;
+border:1px solid #ccc;
+}
+
+button{
+background:#007bff;
+color:white;
+border:none;
+cursor:pointer;
+}
+
+button:hover{
+background:#0056b3;
+}
+
+/* Flight Cards */
+
+.flight-card{
+background:white;
+margin:15px 0;
+padding:20px;
+border-radius:10px;
+box-shadow:0 2px 8px rgba(0,0,0,0.1);
+text-align:left;
+}
+
+.flight-card h3{
+margin:5px 0;
+}
+
+.price{
+font-size:22px;
+font-weight:bold;
+color:#28a745;
+}
+
+.book-btn{
+background:#ff6b00;
+padding:10px 15px;
+border:none;
+color:white;
+border-radius:5px;
+cursor:pointer;
+}
+
+.book-btn:hover{
+background:#e65c00;
+}
+
+.result{
+background:white;
+margin:10px 0;
+padding:15px;
+border-radius:8px;
+box-shadow:0 1px 6px rgba(0,0,0,0.1);
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Travel Booking Portal</h1>
+
+<div class="container">
+
+<!-- FLIGHT SEARCH -->
+
+<div class="search-box">
+
+<h2>Search Flights</h2>
+
+<label>Trip Type</label>
+<select id="tripType">
+<option value="oneway">One Way</option>
+<option value="round">Round Trip</option>
+</select>
+
+<br><br>
+
+<label>From</label>
+<input id="from" list="fromList" placeholder="Enter city or airport" onkeyup="searchAirports('from')">
+<datalist id="fromList"></datalist>
+
+<label>To</label>
+<input id="to" list="toList" placeholder="Enter city or airport" onkeyup="searchAirports('to')">
+<datalist id="toList"></datalist>
+
+<br><br>
+
+<label>Departure Date</label>
+<input id="date" type="date">
+
+<label>Return Date</label>
+<input id="returnDate" type="date">
+
+<br><br>
+
+<label>Cabin Class</label>
+<select id="cabin">
+<option value="ECONOMY">Economy</option>
+<option value="PREMIUM_ECONOMY">Premium Economy</option>
+<option value="BUSINESS">Business</option>
+<option value="FIRST">First Class</option>
+</select>
+
+<br><br>
+
+<label>Adults</label>
+<input id="adults" type="number" value="1" min="1">
+
+<label>Children</label>
+<input id="children" type="number" value="0" min="0">
+
+<br><br>
+
+<button onclick="searchFlights()">Search Flights</button>
+
+</div>
+
+<!-- FLIGHT RESULTS -->
+
+<div id="flightResults"></div>
+
+
+<!-- HOTEL SEARCH -->
+
+<div class="search-box">
+
+<h2>Search Hotels</h2>
+
+<button onclick="getHotels()">Show Hotels</button>
+
+</div>
+
+<div id="hotelResults"></div>
+
+</div>
+
+
+<!-- SCRIPT FILE -->
+<script src="script.js"></script>
+
+</body>
+</html>
